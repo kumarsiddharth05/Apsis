@@ -1,0 +1,6 @@
+{
+  "name": "Apsis Observatory",
+  "description": "Conversational astrophysics and spaceflight observatory pairing Gemini synthesis with deterministic orbital mechanics, relativity, spectroscopy, and NASA archival imagery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

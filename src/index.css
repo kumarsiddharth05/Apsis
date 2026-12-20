@@ -1,0 +1,137 @@
+@import "@kyralabs/m3exp-web/css/index.css";
+@import "@kyralabs/m3e-tokens/components/progress-indicator-defaults.css";
+@import "@kyralabs/m3e-tokens/components/progress-indicator.css";
+@import "@kyralabs/m3e-tokens/components/linear-progress-indicator.css";
+@import "@kyralabs/m3e-tokens/components/circular-progress-indicator.css";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Geist Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--m3e-sys-color-surface);
+  color: var(--m3e-sys-color-on-surface);
+}
+
+/* M3E baseline button & indicator alignment inside Tailwind */
+.m3e-linear-progress,
+.m3e-circular-progress {
+  --m3e-comp-linear-progress-active-indicator-color: var(--m3e-sys-color-primary);
+  --m3e-comp-linear-progress-track-color: var(--m3e-sys-color-surface-container-highest);
+  --m3e-comp-circular-progress-active-indicator-color: var(--m3e-sys-color-primary);
+  --m3e-comp-circular-progress-track-color: var(--m3e-sys-color-surface-container-highest);
+}
+
+/* Custom hairline scrollbars for observatory precision */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--m3e-sys-color-on-surface-variant) 26%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--m3e-sys-color-on-surface-variant) 46%, transparent);
+}
+
+/* Clean custom range slider styling synced with M3E tonal colors */
+input[type="range"].obs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--m3e-sys-color-surface-container-highest);
+  outline: none;
+}
+
+input[type="range"].obs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--m3e-sys-color-primary);
+  border: 2px solid var(--m3e-sys-color-surface-container);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.38, 1.21, 0.22, 1);
+}
+
+input[type="range"].obs-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].obs-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--m3e-sys-color-primary);
+  border: 2px solid var(--m3e-sys-color-surface-container);
+  cursor: pointer;
+}
+
+button.rounded-full:has(span), input[type="text"], input[type="password"] {
+  border-radius: 12px;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--m3e-sys-color-primary);
+  outline-offset: 3px;
+}
+header,aside,.tools{border-color:var(--m3e-sys-color-outline-variant)}
+header{border-bottom-width:1px}
+aside{border-right-width:1px}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-1px}
+.brand:before{content:"";width:42px;height:17px;border:2px solid #fe4a23;border-radius:50%;transform:rotate(-22deg);background:radial-gradient(circle at 90% 50%,#fe4a23 4px,transparent 5px)}
+.new-chat{margin-top:20px;background:var(--m3e-sys-color-on-surface);color:var(--m3e-sys-color-surface);border-radius:10px!important;font-size:15px}
+.tools{margin:0 16px 22px;padding-bottom:12px;border-bottom-width:1px}
+.tools button,.tools label{display:flex;align-items:center;width:100%;gap:14px;font-size:15px;padding:11px 8px;border-radius:8px;cursor:pointer}
+.tools svg{width:19px;height:19px;flex:none}
+.tools input{min-width:0;width:100%}
+.tools input::placeholder{color:currentColor}
+.tools button:hover,.tools label:hover,.tools button[aria-pressed=true]{background:var(--m3e-sys-color-surface-container-high)}
+.bottom-tools{border-width:1px 0 0;margin-bottom:0;padding-top:10px}
+aside nav .group{border-radius:9px;font-size:14px}
+.landing{flex:1;overflow:auto;container-type:inline-size}
+.planet-banner{height:clamp(220px,52dvh,56cqw);background:#080808 url(/apsis.png) center 48%/cover no-repeat;mask-image:linear-gradient(black 76%,transparent)}
+.launch{position:relative;margin:-2dvh auto 0;width:min(86%,940px);padding-bottom:22px}
+.launch h1{text-align:center;font-size:clamp(32px,5.1cqw,68px);font-weight:650;line-height:1.06;letter-spacing:-.055em;margin-bottom:4dvh;text-wrap:balance}
+.launch h1 span,.suggestions svg{color:#fe4a23}
+.launch>div{max-width:none}
+.composer{border:1px solid var(--m3e-sys-color-outline);background:var(--m3e-sys-color-surface-container)}
+.composer:focus-within{border-color:#fe4a23}
+.launch form{display:grid;grid-template-columns:1fr auto;padding:12px 16px}
+.launch textarea{grid-row:1;grid-column:1/-1;min-height:clamp(55px,8dvh,94px);width:100%;font-size:18px;padding-inline:6px}
+.composer textarea:focus-visible{outline:0}
+.composer button[type=submit]{background:#fe4a23;color:black}
+.suggestions{display:flex;justify-content:space-between;gap:8px;margin-top:4.6dvh}
+.suggestions button{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:clamp(14px,1.65cqw,19px);padding:10px;border-radius:12px}
+.suggestions button:hover{background:var(--m3e-sys-color-surface-container)}
+.suggestions svg{width:32px;height:32px;stroke-width:1.3}
+@container (max-width:720px){
+ .launch{width:91%}
+ .suggestions{flex-direction:column;margin-top:16px;gap:0}
+ .suggestions button{font-size:16px}
+ .suggestions svg{width:25px;height:25px}
+ .launch textarea{font-size:16px}
+ .planet-banner{height:55cqw}
+}
